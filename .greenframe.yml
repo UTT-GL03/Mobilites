@@ -7,3 +7,4 @@ scenarios:
     path: ./scenarios/consult_perturbations.js
 containers:
   - mobilites-static_hosting-1
+  - mobilites-backend-1
