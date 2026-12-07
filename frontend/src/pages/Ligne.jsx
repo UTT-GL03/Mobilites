@@ -8,10 +8,10 @@ export default function Ligne() {
     const [ligne, setLigne] = useState(undefined);
 
     useEffect(() => {
-        fetch("/sample_data.json")
+        fetch(`http://localhost:5984/mobilites/${id}`)
             .then((reponse) => reponse.json())
             .then((data) => {
-                setLigne(data.lignes.find((l) => l.id === id) ?? null);
+                setLigne(data.type === "ligne" ? data : null);
             });
     }, [id]);
 

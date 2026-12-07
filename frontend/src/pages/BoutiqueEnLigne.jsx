@@ -5,10 +5,12 @@ export default function BoutiqueEnLigne() {
     const [titres, setTitres] = useState([]);
 
     useEffect(() => {
-        fetch("/sample_data.json")
+        fetch("http://localhost:5984/mobilites/_all_docs?include_docs=true")
             .then((reponse) => reponse.json())
             .then((data) => {
-                setTitres(data.titres);
+                setTitres(
+                    data.rows.map((x) => x.doc).filter((x) => x.type === "titre")
+                );
             });
     }, []);
 

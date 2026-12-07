@@ -7,7 +7,7 @@ export default function TicketGrid({ titres, onAcheter }) {
             {grouperParLignes(titres).map((rangee, i) => (
                 <div className="grid" key={i}>
                     {rangee.map((titre) => (
-                        <TicketCard key={titre.id} titre={titre} onAcheter={onAcheter} />
+                        <TicketCard key={titre._id} titre={titre} onAcheter={onAcheter} />
                     ))}
                 </div>
             ))}

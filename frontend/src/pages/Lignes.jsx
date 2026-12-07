@@ -5,10 +5,15 @@ export default function Lignes() {
     const [lignes, setLignes] = useState([]);
 
     useEffect(() => {
-        fetch("/sample_data.json")
+        fetch("http://localhost:5984/mobilites/_all_docs?include_docs=true")
             .then((reponse) => reponse.json())
             .then((data) => {
-                setLignes(data.lignes);
+                setLignes(
+                    data.rows
+                        .map((x) => x.doc)
+                        .filter((x) => x.type === "ligne")
+                        .sort((a, b) => Number(a._id) - Number(b._id))
+                );
             });
     }, []);
 

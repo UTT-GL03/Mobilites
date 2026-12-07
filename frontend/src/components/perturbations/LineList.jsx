@@ -4,7 +4,7 @@ export default function LineList({ lignes }) {
     return (
         <ul>
             {lignes.map((ligne) => (
-                <li key={ligne.id}>
+                <li key={ligne._id}>
                     <h3>{ligne.nom}</h3>
                     {ligne.perturbations.length === 0 ? (
                         <p>Aucune perturbation.</p>
