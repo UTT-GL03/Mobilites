@@ -303,3 +303,10 @@ De fait, les trois éléments ayant le plus d'impact (le reste étant négligeab
 - le réseau du client,
 - le réseau du serveur.
 
+### Limitation du nombre d'éléments affichés
+
+Dans le scénario de consultation des horaires, pour la première page dans laquelle nous affichons uniquement les noms des différentes lignes, il est uniquement utile de prendre le nom des lignes dans par ordre croissant (d'abord la Ligne 1 puis la Ligne 2 etc...) puis dans la seconde page qui affiche les horaires de la ligne sélectionnée par l'utilisateur, il est utile de prendre uniquement le nom de la ligne, les noms des arrêts et les horaires de passage.
+
+Le second scénario demande d'afficher les perturbations qui ont lieu au moment où l'utilisateur consulte la page et les perturbations qui auront lieu. Il faut donc sélectionner toutes les perturbations dont la date de fin n'est pas une date antérieure à la date courante.
+
+Dans le cas du premier scénario, le filtre consiste d'abord à ne sélectionner que le nom des lignes et de les ordonner par ordre croissant tandis que par la suite, il consiste à sélectionner les noms de la ligne sélectionnée, les noms des arrêts et les horaires qui correspondent. Alors que dans le second scénario, le filtre demande de sélectionner toutes les perturbations avec une condition sur les dates de fin en groupant les perturbations en fonction des lignes et d'ordonner les groupes de perturbations par ordre croissant.
